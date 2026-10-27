@@ -2,9 +2,12 @@ import { Injectable } from '@nestjs/common';
 import {
   CreateTransactionDto,
   TransactionDto,
+  TransactionsFilterDto,
   UpdateTransactionDto,
+  TransactionWithUserAndCategoryDto,
 } from '../schema';
 import { PrismaService } from '../prisma/prisma.service';
+import { TransactionWhereInput } from '../../generated/prisma/models';
 @Injectable()
 export class TransactionService {
   constructor(private readonly prisma: PrismaService) {}
@@ -21,10 +24,21 @@ export class TransactionService {
   async findAll(
     limit: number,
     page?: number,
-  ): Promise<{ totalPages: number; data: TransactionDto[]; page: number }> {
+    filter?: TransactionsFilterDto,
+  ): Promise<{
+    totalPages: number;
+    data: TransactionWithUserAndCategoryDto[];
+    page: number;
+  }> {
     if (!page) {
       const transactions = await this.prisma.transaction.findMany({
         omit: { isDeleted: true },
+        where: {
+          ...filter,
+          category: { name: filter?.category },
+          user: { name: filter?.user },
+        },
+        include: { user: true, category: true },
       });
       return { totalPages: 1, data: transactions, page: 1 };
     }
@@ -38,8 +52,29 @@ export class TransactionService {
       skip,
       take: safeLimit,
       omit: { isDeleted: true },
+      where: {
+        ...filter,
+        category: { name: filter?.category },
+        user: { name: filter?.user },
+      },
+      include: { user: true, category: true },
     });
     return { totalPages: pages, data: transactions, page: safePage };
+  }
+
+  async findByUser(
+    userId: string,
+    filter: Omit<TransactionsFilterDto, 'user'>,
+  ): Promise<TransactionWithUserAndCategoryDto[]> {
+    return await this.prisma.transaction.findMany({
+      where: {
+        ...filter,
+        category: { name: filter?.category },
+        userId: userId,
+      },
+      include: { user: true, category: true },
+      omit: { isDeleted: true },
+    });
   }
 
   async findOne(id: string): Promise<TransactionDto> {
@@ -65,6 +100,51 @@ export class TransactionService {
       where: { id },
       data: { isDeleted: true },
       omit: { isDeleted: true },
+    });
+  }
+
+  async sumTransaction(
+    userId: string,
+    categoryId?: string,
+  ): Promise<
+    | { categoryId: string; amount: number | null }
+    | { categoryId: string; amount: number | null }[]
+  > {
+    if (!categoryId) {
+      const sum = await this.prisma.transaction.groupBy({
+        by: 'categoryId',
+        _sum: { amount: true },
+        where: {
+          userId: userId,
+          isDeleted: false,
+        },
+      });
+      const result = sum.map((element) => ({
+        categoryId: element.categoryId,
+        amount: element._sum?.amount,
+      }));
+
+      return result;
+    } else {
+      const sum = await this.prisma.transaction.aggregate({
+        _sum: { amount: true },
+        where: {
+          categoryId,
+          userId: userId,
+          isDeleted: false,
+        },
+      });
+      return { categoryId, amount: sum._sum.amount };
+    }
+  }
+
+  async findBetweenRangeDate(
+    userId: string,
+    range: TransactionWhereInput,
+  ): Promise<TransactionWithUserAndCategoryDto[]> {
+    return await this.prisma.transaction.findMany({
+      where: { userId, range },
+      include: { user: true, category: true },
     });
   }
 }

@@ -79,7 +79,7 @@ model Budget {
     user    User    @relation(fields:[userId], references:[id], onDelete: Cascade)
     categoryId  String
     category    Category    @relation(fields:[categoryId], references:[id], onDelete: Cascade)
-    limit_amount    Decimal
+    limit_amount    Float
     period_type Period      @default(month)
     period      DateTime
     createdAt    DateTime    @default(now())

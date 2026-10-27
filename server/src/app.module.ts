@@ -8,6 +8,7 @@ import { ZodValidationPipe } from 'nestjs-zod';
 import { APP_PIPE } from '@nestjs/core';
 import { TransactionModule } from './transaction/transaction.module';
 import { CategoryModule } from './category/category.module';
+import { BudgetModule } from './budget/budget.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { CategoryModule } from './category/category.module';
     PrismaModule,
     TransactionModule,
     CategoryModule,
+    BudgetModule,
   ],
   controllers: [],
   providers: [{ provide: APP_PIPE, useClass: ZodValidationPipe }],
