@@ -1,0 +1,55 @@
+// Ici il s'agit di fichier qui gardera les token de la seule couche que vos composants utiliseront pour les light mode
+:root {
+  // Fonds
+  --color-bg-app-image: linear-gradient(135deg, #C7D2FE, #E9D5FF, #FBCFE8);
+  // Fond de l'application
+  --color-bg-base: #E9D5FF;
+  --color-bg-from: #C7D2FE;
+  --color-bg-via: #E9D5FF;
+  --color-bg-to: #FBCFE8;
+
+  // Halos plus saturés que la base : ce sont eux que le flou du verre va révéler
+  --color-bg-glow-blue: #8FA8FF;
+  --color-bg-glow-violet: #B794F6;
+  --color-bg-glow-pink: #F9A8D4;
+  --color-bg-glow-cyan: #A5E3FF;
+  --color-bg-ribbon: #A78BFA;
+
+  --color-surface: rgba(255, 255, 255, 0.45);
+  --color-surface-border: rgba(255, 255, 255, 0.7);
+
+  // Textes
+  --color-text-primary: var(--indigo-950);
+  --color-text-secondary: var(--slate-600);
+  --color-text-placeholder: var(--slate-400);
+  --color-text-inverse: var(--white);
+
+  // Actions
+  --color-primary: var(--violet-600);
+  --color-primary-gradient: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+
+  // Sémantique métier
+  --color-income: var(--green-700);
+  --color-income-bg: var(--green-100);
+  --color-expense: var(--red-600);
+  --color-expense-bg: var(--red-100);
+
+  // Chips
+  --color-chip-pink-text: var(--pink-700);
+  --color-chip-pink-bg: var(--pink-100);
+  --color-chip-purple-text: var(--purple-700);
+  --color-chip-purple-bg: var(--purple-100);
+
+  // Ombres
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 25px -5px rgba(91, 61, 245, 0.15);
+  --shadow-glow: 0 0 15px rgba(91, 61, 245, 0.4);
+
+  --color-beam: rgba(255, 255, 255, 0.9); // cœur du faisceau fin
+  --color-beam-tint-blue: rgba(99, 132, 255, 0.55);
+  --color-beam-tint-violet: rgba(167, 139, 250, 0.6);
+  --color-beam-tint-pink: rgba(249, 168, 212, 0.6);
+
+  // Effets
+  --blur-glass: blur(20px);
+}

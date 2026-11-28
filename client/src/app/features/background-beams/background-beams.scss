@@ -1,0 +1,128 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: -1; // derrière tout le contenu, au-dessus du fond du body
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.beam {
+  position: absolute;
+  top: -35%;
+  left: var(--x);
+  height: 170%;
+  width: var(--w);
+  opacity: var(--o);
+  filter: blur(var(--blur));
+  transform: rotate(var(--angle)) translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  animation:
+    beam-drift var(--dur) ease-in-out var(--delay) infinite alternate,
+    beam-pulse calc(var(--dur) * 0.6) ease-in-out var(--delay) infinite alternate;
+}
+
+// Larges bandes de lumière colorée
+.beam--soft {
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      var(--beam-color) 50%,
+      transparent 100%);
+}
+
+// Fins traits brillants avec un cœur blanc
+.beam--line {
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      var(--color-beam) 45%,
+      var(--beam-color) 55%,
+      transparent 100%);
+}
+
+// Réglages individuels via variables CSS
+.beam--a {
+  --x: 8%;
+  --w: 22vw;
+  --angle: 24deg;
+  --blur: 60px;
+  --o: 0.45;
+  --dur: 26s;
+  --delay: -4s;
+  --drift: 14vw;
+  --beam-color: var(--color-beam-tint-blue);
+}
+
+.beam--b {
+  --x: 62%;
+  --w: 18vw;
+  --angle: 24deg;
+  --blur: 70px;
+  --o: 0.4;
+  --dur: 32s;
+  --delay: -12s;
+  --drift: -16vw;
+  --beam-color: var(--color-beam-tint-pink);
+}
+
+.beam--c {
+  --x: 28%;
+  --w: 2px;
+  --angle: 24deg;
+  --blur: 1px;
+  --o: 0.7;
+  --dur: 20s;
+  --delay: -2s;
+  --drift: 18vw;
+  --beam-color: var(--color-beam-tint-violet);
+}
+
+.beam--d {
+  --x: 55%;
+  --w: 3px;
+  --angle: 24deg;
+  --blur: 2px;
+  --o: 0.55;
+  --dur: 24s;
+  --delay: -9s;
+  --drift: -12vw;
+  --beam-color: var(--color-beam-tint-blue);
+}
+
+.beam--e {
+  --x: 82%;
+  --w: 2px;
+  --angle: 24deg;
+  --blur: 1px;
+  --o: 0.6;
+  --dur: 18s;
+  --delay: -6s;
+  --drift: 10vw;
+  --beam-color: var(--color-beam-tint-pink);
+}
+
+@keyframes beam-drift {
+  from {
+    transform: rotate(var(--angle)) translate3d(calc(var(--drift) * -1), 0, 0);
+  }
+
+  to {
+    transform: rotate(var(--angle)) translate3d(var(--drift), 0, 0);
+  }
+}
+
+@keyframes beam-pulse {
+  from {
+    opacity: calc(var(--o) * 0.35);
+  }
+
+  to {
+    opacity: var(--o);
+  }
+}
+
+// Respect des préférences d'accessibilité : on fige le décor
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    animation: none;
+    opacity: calc(var(--o) * 0.6);
+  }
+}

@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { BackgroundBeams } from './features/background-beams/background-beams';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, BackgroundBeams],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styles: []
 })
 export class App {
-  protected readonly title = signal('client');
 }

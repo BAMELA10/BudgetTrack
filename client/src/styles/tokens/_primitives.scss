@@ -1,0 +1,27 @@
+// Il s'agit du fichier contient les couleurs brutes jamais utilisées directement dans les composants.
+:root {
+  // Couleurs de base
+  --violet-600: #5B3DF5;
+  --indigo-950: #1E1B4B;
+
+  // Dégradés CTA
+  --gradient-start: #4F6BF0;
+  --gradient-end: #7C4DEB;
+
+  // Couleurs sémantiques brutes
+  --green-700: #15803D;
+  --green-100: #DCFCE7;
+  --red-600: #DC2626;
+  --red-100: #FFE4E6;
+
+  // Chips catégories (exemples)
+  --pink-700: #BE185D;
+  --pink-100: #FCE7F3;
+  --purple-700: #7E22CE;
+  --purple-100: #F3E8FF;
+
+  // Textes
+  --white: #FFFFFF;
+  --slate-600: #5B6385;
+  --slate-400: #8B93B5;
+}

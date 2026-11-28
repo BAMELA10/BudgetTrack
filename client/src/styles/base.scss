@@ -1,0 +1,118 @@
+//Ce fichier gère le reset, la typographie et le fond général.
+
+// Import des polices (on utilise Google Fonts pour l'instant)
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// html,
+// body {
+//   height: 100%;
+//   font-family: 'Plus Jakarta Sans', sans-serif;
+//   color: var(--color-text-primary);
+//   //background: var(--color-bg-app-image);
+//   // Le nouveau fond type "Mesh Gradient"
+//   background-color: #E9D5FF; // Couleur de base (violet très clair)
+//   background-image:
+//     radial-gradient(at 0% 0%, #C7D2FE 0px, transparent 50%), // Bleu en haut à gauche
+//     radial-gradient(at 100% 0%, #FBCFE8 0px, transparent 50%), // Rose en haut à droite
+//     radial-gradient(at 100% 100%, #E9D5FF 0px, transparent 50%), // Violet en bas à droite
+//     radial-gradient(at 0% 100%, #FBCFE8 0px, transparent 50%); // Rose en bas à gauche
+//   background-attachment: fixed;
+//   -webkit-font-smoothing: antialiased;
+// }
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-base);
+  -webkit-font-smoothing: antialiased;
+
+  // Couche 1 : mesh gradient saturé + dégradé de fond
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(45% 40% at 6% 8%, var(--color-bg-glow-blue) 0%, transparent 70%),
+      radial-gradient(40% 35% at 55% 0%, var(--color-bg-glow-cyan) 0%, transparent 70%),
+      radial-gradient(45% 45% at 98% 20%, var(--color-bg-glow-pink) 0%, transparent 70%),
+      radial-gradient(50% 45% at 90% 95%, var(--color-bg-glow-violet) 0%, transparent 70%),
+      radial-gradient(45% 45% at 5% 92%, var(--color-bg-glow-pink) 0%, transparent 70%),
+      linear-gradient(135deg, var(--color-bg-from) 0%, var(--color-bg-via) 50%, var(--color-bg-to) 100%);
+  }
+
+  // Couche 2 : ruban diagonal flou, comme les vagues des maquettes
+  &::after {
+    content: '';
+    position: fixed;
+    top: 32%;
+    left: -20%;
+    z-index: -1;
+    pointer-events: none;
+    width: 90vmax;
+    height: 26vmax;
+    border-radius: 999px;
+    transform: rotate(-24deg);
+    background: linear-gradient(90deg, transparent 0%, var(--color-bg-ribbon) 50%, transparent 100%);
+    filter: blur(48px);
+    opacity: 0.55;
+    animation: ribbon-float 22s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes ribbon-float {
+    from {
+      transform: rotate(-24deg) translate3d(-4vw, -2vh, 0);
+    }
+
+    to {
+      transform: rotate(-22deg) translate3d(6vw, 3vh, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body::after {
+      animation: none;
+    }
+  }
+}
+
+h1 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+p {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+// Accessibilité : focus visible
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
