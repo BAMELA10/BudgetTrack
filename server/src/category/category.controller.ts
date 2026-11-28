@@ -8,10 +8,13 @@ import {
   Delete,
   UseGuards,
   Query,
+  Req,
 } from '@nestjs/common';
 import { CategoryService } from './category.service';
 import { CategoryDto, CreateCategoryDto, UpdateCategoryDto } from '../schema';
 import { JwtGuard } from '../auth/guards/jwt/jwt.guard';
+import type { Request } from 'express';
+import { UserWithSecret } from '../schema';
 
 @Controller('category')
 export class CategoryController {
@@ -33,22 +36,26 @@ export class CategoryController {
 
   @Get(':id')
   @UseGuards(JwtGuard)
-  findOne(@Param('id') id: string) {
-    return this.categoryService.findOne(id);
+  findOne(@Req() req: Request, @Param('id') id: string) {
+    const user = req.user as UserWithSecret;
+    return this.categoryService.findOne(user, id);
   }
 
   @Patch(':id')
   @UseGuards(JwtGuard)
   update(
+    @Req() req: Request,
     @Param('id') id: string,
     @Body() updateCategoryDto: UpdateCategoryDto,
   ) {
-    return this.categoryService.update(id, updateCategoryDto);
+    const user = req.user as UserWithSecret;
+    return this.categoryService.update(user, id, updateCategoryDto);
   }
 
   @Delete(':id')
   @UseGuards(JwtGuard)
-  remove(@Param('id') id: string) {
-    return this.categoryService.remove(id);
+  remove(@Req() req: Request, @Param('id') id: string) {
+    const user = req.user as UserWithSecret;
+    return this.categoryService.remove(user, id);
   }
 }

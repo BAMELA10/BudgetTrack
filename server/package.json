@@ -24,6 +24,7 @@
     "prisma:init": "pnpm exec prisma init"
   },
   "dependencies": {
+    "@nestjs/authorization": "^0.1.4",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^12.0.1",
     "@nestjs/core": "^11.0.1",

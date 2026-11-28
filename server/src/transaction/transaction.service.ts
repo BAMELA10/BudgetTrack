@@ -5,12 +5,19 @@ import {
   TransactionsFilterDto,
   UpdateTransactionDto,
   TransactionWithUserAndCategoryDto,
+  UserDto,
+  UserWithSecret,
 } from '../schema';
 import { PrismaService } from '../prisma/prisma.service';
 import { TransactionWhereInput } from '../../generated/prisma/models';
+import { AuthorizationService } from '@nestjs/authorization';
+import { TransactionPolicy } from '../auth/policy/transaction.policy';
 @Injectable()
 export class TransactionService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private authorizationService: AuthorizationService,
+  ) {}
 
   async create(
     createTransactionDto: CreateTransactionDto,
@@ -20,7 +27,12 @@ export class TransactionService {
       omit: { isDeleted: true },
     });
   }
-
+  async getOne(id: string): Promise<TransactionDto> {
+    return await this.prisma.transaction.findUniqueOrThrow({
+      where: { id },
+      omit: { isDeleted: true },
+    });
+  }
   async findAll(
     limit: number,
     page?: number,
@@ -77,17 +89,34 @@ export class TransactionService {
     });
   }
 
-  async findOne(id: string): Promise<TransactionDto> {
-    return await this.prisma.transaction.findUniqueOrThrow({
-      where: { id },
-      omit: { isDeleted: true },
-    });
+  async findOne(
+    user: UserDto | UserWithSecret,
+    id: string,
+  ): Promise<TransactionDto> {
+    const transaction = await this.getOne(id);
+    await this.authorizationService.authorize(
+      TransactionPolicy,
+      'viewOne',
+      user,
+      transaction,
+    );
+
+    return transaction;
   }
 
   async update(
+    user: UserDto | UserWithSecret,
     id: string,
     updateTransactionDto: UpdateTransactionDto,
   ): Promise<TransactionDto> {
+    const transaction = await this.getOne(id);
+
+    await this.authorizationService.authorize(
+      TransactionPolicy,
+      'updateOne',
+      user,
+      transaction,
+    );
     return await this.prisma.transaction.update({
       where: { id },
       data: updateTransactionDto,
@@ -95,7 +124,15 @@ export class TransactionService {
     });
   }
 
-  async remove(id: string) {
+  async remove(user: UserDto | UserWithSecret, id: string) {
+    const transaction = await this.getOne(id);
+
+    await this.authorizationService.authorize(
+      TransactionPolicy,
+      'deleteOne',
+      user,
+      transaction,
+    );
     return await this.prisma.transaction.update({
       where: { id },
       data: { isDeleted: true },
@@ -143,8 +180,9 @@ export class TransactionService {
     range: TransactionWhereInput,
   ): Promise<TransactionWithUserAndCategoryDto[]> {
     return await this.prisma.transaction.findMany({
-      where: { userId, range },
+      where: { userId, ...range },
       include: { user: true, category: true },
+      omit: { isDeleted: true },
     });
   }
 }

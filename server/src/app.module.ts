@@ -9,6 +9,7 @@ import { APP_PIPE } from '@nestjs/core';
 import { TransactionModule } from './transaction/transaction.module';
 import { CategoryModule } from './category/category.module';
 import { BudgetModule } from './budget/budget.module';
+import { AuthorizationModule } from '@nestjs/authorization';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { BudgetModule } from './budget/budget.module';
     TransactionModule,
     CategoryModule,
     BudgetModule,
+    AuthorizationModule.forRoot({ globalGuard: false }),
   ],
   controllers: [],
   providers: [{ provide: APP_PIPE, useClass: ZodValidationPipe }],

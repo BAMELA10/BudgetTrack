@@ -112,22 +112,26 @@ export class TransactionController {
 
   @Get(':id')
   @UseGuards(JwtGuard)
-  async findOne(@Param('id') id: string) {
-    return await this.transactionService.findOne(id);
+  async findOne(@Req() req: Request, @Param('id') id: string) {
+    const user = req.user as UserWithSecret;
+    return await this.transactionService.findOne(user, id);
   }
 
   @Patch(':id')
   @UseGuards(JwtGuard)
   async update(
+    @Req() req: Request,
     @Param('id') id: string,
     @Body() updateTransactionDto: UpdateTransactionDto,
   ) {
-    return await this.transactionService.update(id, updateTransactionDto);
+    const user = req.user as UserWithSecret;
+    return await this.transactionService.update(user, id, updateTransactionDto);
   }
 
   @Delete(':id')
   @UseGuards(JwtGuard)
-  async remove(@Param('id') id: string) {
-    return await this.transactionService.remove(id);
+  async remove(@Req() req: Request, @Param('id') id: string) {
+    const user = req.user as UserWithSecret;
+    return await this.transactionService.remove(user, id);
   }
 }

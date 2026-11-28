@@ -1,10 +1,21 @@
 import { Injectable } from '@nestjs/common';
-import { CategoryDto, CreateCategoryDto, UpdateCategoryDto } from '../schema';
+import {
+  CategoryDto,
+  CreateCategoryDto,
+  UpdateCategoryDto,
+  UserDto,
+  UserWithSecret,
+} from '../schema';
 import { PrismaService } from '../prisma/prisma.service';
+import { AuthorizationService } from '@nestjs/authorization';
+import { CategoryPolicy } from '../auth/policy/category.policy';
 
 @Injectable()
 export class CategoryService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly authorizationService: AuthorizationService,
+  ) {}
 
   async create(createCategoryDto: CreateCategoryDto): Promise<CategoryDto> {
     return await this.prisma.category.create({
@@ -37,21 +48,52 @@ export class CategoryService {
     return { totalPages: pages, data: categories, page: safePage };
   }
 
-  async findOne(id: string): Promise<CategoryDto> {
-    return await this.prisma.category.findFirstOrThrow({ where: { id } });
+  async getOne(id: string): Promise<CategoryDto> {
+    return await this.prisma.category.findFirstOrThrow({
+      where: { id, isDeleted: false },
+    });
+  }
+
+  async findOne(
+    user: UserDto | UserWithSecret,
+    id: string,
+  ): Promise<CategoryDto> {
+    const category = await this.getOne(id);
+    await this.authorizationService.authorize(
+      CategoryPolicy,
+      'viewOne',
+      user,
+      category,
+    );
+    return category;
   }
 
   async update(
+    user: UserDto | UserWithSecret,
     id: string,
     updateCategoryDto: UpdateCategoryDto,
   ): Promise<CategoryDto> {
+    const category = await this.getOne(id);
+    await this.authorizationService.authorize(
+      CategoryPolicy,
+      'updateOne',
+      user,
+      category,
+    );
     return await this.prisma.category.update({
       where: { id },
       data: updateCategoryDto,
     });
   }
 
-  async remove(id: string) {
+  async remove(user: UserDto | UserWithSecret, id: string) {
+    const category = await this.getOne(id);
+    await this.authorizationService.authorize(
+      CategoryPolicy,
+      'deleteOne',
+      user,
+      category,
+    );
     return await this.prisma.category.update({
       where: { id },
       data: { isDeleted: true },

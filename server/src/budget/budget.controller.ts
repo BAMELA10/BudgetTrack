@@ -49,7 +49,7 @@ export class BudgetController {
 
   //Endpoint de recherche et de filter des budget pour un utilisateur precis
 
-  @Get(':me')
+  @Get('me')
   @UseGuards(JwtGuard)
   async findByUser(
     @Req() req: Request,
@@ -121,22 +121,26 @@ export class BudgetController {
 
   @Get(':id')
   @UseGuards(JwtGuard)
-  async findOne(@Param('id') id: string) {
-    return await this.budgetService.findOne(id);
+  async findOne(@Req() req: Request, @Param('id') id: string) {
+    const user = req.user as UserWithSecret;
+    return await this.budgetService.findOne(user, id);
   }
 
   @Patch(':id')
   @UseGuards(JwtGuard)
   async update(
+    @Req() req: Request,
     @Param('id') id: string,
     @Body() updateTransactionDto: UpdateBudgetDto,
   ) {
-    return await this.budgetService.update(id, updateTransactionDto);
+    const user = req.user as UserWithSecret;
+    return await this.budgetService.update(user, id, updateTransactionDto);
   }
 
   @Delete(':id')
   @UseGuards(JwtGuard)
-  async remove(@Param('id') id: string) {
-    return await this.budgetService.remove(id);
+  async remove(@Req() req: Request, @Param('id') id: string) {
+    const user = req.user as UserWithSecret;
+    return await this.budgetService.remove(user, id);
   }
 }

@@ -6,7 +6,7 @@ WORKDIR /app
 # Get dependencies stage
 FROM base AS deps
 RUN apt-get update -y && apt-get install -y openssl
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 # # Étape 1 : télécharger TOUTES les dépendances dans le store (une seule fois)
 # RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
 #     pnpm fetch
