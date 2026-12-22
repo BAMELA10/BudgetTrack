@@ -1,0 +1,10 @@
+
+@if( imageUrl ) {
+  <div class="avatar" [style.height.px]="SIZE[size]" [style.width.px]="SIZE[size]">
+    <span [style.background-image]="'url(' + imageUrl + ')'" [style.overflow]="'hidden'"></span>
+  </div>
+} @else {
+  <div class="avatar" [style.padding.px]="PADDING[size]" [style.width.px]="SIZE[size]" [style.height.px]="SIZE[size]" [style.background-color]="'#B794F6'">
+    <span [style.font-weight]="'600'" [style.font-size.em]="'1.2'" >{{getFirstLetter()}}</span>
+  </div>
+}

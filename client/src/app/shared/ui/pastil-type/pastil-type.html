@@ -1,0 +1,8 @@
+<div class="pastil" [class.pastil--income]="name === 'income'" [class.pastil--expense]="name==='expense'">
+  @if(name === "income") {
+    <app-icon [img]="arrowDown" [size]="24" [strokeWidth]="4" [color]="'var(--color-income)'"></app-icon>
+  }
+  @if(name === "expense") {
+    <app-icon [img]="arrowUp" [size]="24" [strokeWidth]="4" [color]="'var(--color-expense)'"></app-icon>
+  }
+</div>

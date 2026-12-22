@@ -1,1 +1,80 @@
-<p>styleguide works!</p>
+
+<div style="padding: 40px; max-width: 1200px; margin: 0 auto;">
+  <h1 style="margin-bottom: 24px;">Design System - BudgetTrack</h1>
+
+  <div
+    style="display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));"
+  >
+    <!-- Carte Glass -->
+    <div class="glass" style="padding: 24px;">
+      <h3 style="margin-bottom: 12px;">Carte Glassmorphism</h3>
+      <p>Ceci est une carte utilisant la classe <code>.glass</code>.</p>
+      <p style="margin-top: 16px;">
+        <span style="color: var(--color-income); font-weight: bold;">+ 1 200 000 XAF</span>
+        (Revenu) <br />
+        <span style="color: var(--color-expense); font-weight: bold;">- 45 000 XAF</span>
+        (Dépense)
+      </p>
+    </div>
+
+    <!-- Carte avec ombre glow -->
+    <div class="glass" style="padding: 24px; box-shadow: var(--shadow-glow);">
+      <h3 style="margin-bottom: 12px;">Ombre Glow</h3>
+      <p>Cette carte utilise <code>--shadow-glow</code>.</p>
+      <app-chip-category [categoryItem]="category"></app-chip-category>
+      <div style="display:flex; flex-wrap: wrap; gap: 0.5em; margin-top: 0.5em;">
+        <app-link [href]="'https://angular.dev'" [external]="true"><app-icon [img]="Settings"></app-icon>Angular</app-link>
+        <app-button [iconOnly]="false" [border]="'sm'" [loading]="true">
+        </app-button>
+        <app-button [type]="'link'" [loading]="true" [border]="'md'" >
+          primary
+        </app-button>
+        <app-button [variant]="'ghost'" [iconOnly]="false" [border]="'lg'">
+          ghost
+        </app-button>
+        <app-button [variant]="'danger'" [iconOnly]="false" [border]="'none'">
+          danger
+        </app-button>
+        <app-button [variant]="'primary'" [iconOnly]="false" [border]="'default'">
+          <app-icon [img]="Settings"></app-icon>
+          danger
+        </app-button>
+        <app-button [variant]="'danger'" [iconOnly]="true" [border]="'full'">
+          <app-icon [img]="Settings"></app-icon>
+        </app-button>
+        <app-checkbox label="Hello"  [disabled]="true" size="lg"></app-checkbox>
+        <app-checkbox>
+          <div style="display:inline-flex; margin: 0.125em 0;">
+            <app-icon [img]="Settings" [size]="12"></app-icon>
+            <span>danger</span>
+          </div>
+
+        </app-checkbox>
+      </div>
+
+    </div>
+
+    <!-- Couleurs primaires -->
+    <div class="glass" style="padding: 24px;">
+      <h3 style="margin-bottom: 12px;">Couleurs</h3>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <div
+          style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-primary);"
+        ></div>
+        <div
+          style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-income);"
+        ></div>
+        <div
+          style="width: 40px; height: 40px; border-radius: 50%; background: var(--color-expense);"
+        ></div>
+        <div style="display:flex; width: 40px; height: 40px; border-radius: 50%; background: var(--color-income); align-items: center; justify-content: center;">
+          <app-icon [img]="Settings"></app-icon>
+        </div>
+        <app-avatar [size]="'lg'" [name]="'hello jordan'"></app-avatar>
+        <app-pastil-type [name]="'income'"></app-pastil-type>
+        <app-pastil-type [name]="'expense'"></app-pastil-type>
+        <app-logo></app-logo>
+      </div>
+    </div>
+  </div>
+</div>

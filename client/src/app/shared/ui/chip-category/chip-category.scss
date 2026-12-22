@@ -1,0 +1,20 @@
+.chip {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: bold;
+  width: auto;
+  border-radius: 999px;
+  padding: 0.25em 0.85em 0.25em 0.85em;
+  color: var(--chip-color);
+}
+
+.chip_initial {
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+.chip_name {
+  font-size: 1.01rem;
+  text-transform: capitalize;
+}

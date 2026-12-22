@@ -1,0 +1,19 @@
+.app-link {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-text-link);
+  text-decoration: underline;
+  text-decoration-style: dashed;
+  text-decoration-color: var(--color-text-link);
+  text-underline-offset: 4px;
+}
+
+.app-link:hover {
+  transition: ease-in;
+  transition-duration: 300ms;
+  text-decoration-style:solid;
+  transition-delay: 200ms;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}

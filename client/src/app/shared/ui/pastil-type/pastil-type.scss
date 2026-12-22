@@ -1,0 +1,18 @@
+.pastil {
+  border-radius: 35%;
+  display: flex;
+  justify-content: center;
+  align-items:center;
+  padding: 1.5em;
+  height: 14px;
+  width: 40px;
+  border: none;
+}
+
+.pastil--expense {
+  background-color: color-mix(in srgb, var(--color-expense) 40%, transparent);
+}
+
+.pastil--income {
+  background-color: color-mix(in srgb, var(--color-income) 40%, transparent);
+}

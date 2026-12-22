@@ -1,0 +1,11 @@
+<ng-template #content><ng-content></ng-content></ng-template>
+
+@if (external) {
+<a class="app-link" [href]="href" target="_blank" rel="noopener noreferrer">
+  <ng-container [ngTemplateOutlet]="content"></ng-container>
+</a>
+} @else {
+<a class="app-link" [routerLink]="href">
+  <ng-container [ngTemplateOutlet]="content"></ng-container>
+</a>
+}

@@ -1,0 +1,18 @@
+<label  [class]="'checkbox' +' checkbox--' + size" [class.checkbox_disabled]="disabled">
+  <input
+  type="checkbox"
+  [disabled]="disabled"
+  [checked]="checked"
+  class="checkbox_input"
+  (change)="onChange($event)"
+  >
+  <span [class]="'checkbox_box'" aria-hidden="true">
+    @if(checked) {
+      <app-icon [img]="Check" [color]="'#FFFFFF'" [size]="12"></app-icon>
+    }
+  </span>
+  @if(label) {
+    <span class="checkbox_label">{{ label }}</span>
+  }
+  <ng-content></ng-content>
+</label>

@@ -23,6 +23,7 @@
   --color-text-secondary: var(--slate-600);
   --color-text-placeholder: var(--slate-400);
   --color-text-inverse: var(--white);
+  --color-text-link: var(--purple-700);
 
   // Actions
   --color-primary: var(--violet-600);
@@ -52,4 +53,7 @@
 
   // Effets
   --blur-glass: blur(20px);
+
+  --color-danger-bg: var(--red-600);
+  --color-danger-text: var(--white);
 }
